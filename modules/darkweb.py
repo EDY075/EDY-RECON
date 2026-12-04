@@ -78,22 +78,6 @@ class DarkWebScanner:
         except APIError as e:
             return {"error": f"DeHashed: {e}"}
 
-    def hibp_pastes(self, email):
-        if not self.cfg.has_key("hibp"):
-            return {"error": "sem chave HIBP"}
-        try:
-            r = self._get(
-                f"https://haveibeenpwned.com/api/v3/pasteaccount/{quote(email)}",
-                headers={"hibp-api-key": self.cfg.key("hibp")},
-            )
-            if r.status_code == 200:
-                return {"ok": r.json()}
-            if r.status_code == 404:
-                return {"ok": []}
-            return {"error": f"HIBP pastes HTTP {r.status_code}"}
-        except APIError as e:
-            return {"error": f"HIBP pastes: {e}"}
-
     def ahmia(self, query, maxresults=15):
         try:
             r = self._get(f"https://ahmia.fi/search/?q={quote(query)}")

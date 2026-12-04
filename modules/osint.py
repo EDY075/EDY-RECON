@@ -9,27 +9,6 @@ from modules import EDY_RECON_VERSION
 from modules.safety import request_with_retry, safe_error, sanitize_data
 
 
-class UserTarget:
-    def __init__(self, name="", emails=None, usernames=None, domains=None):
-        self.name = name or ""
-        self.emails = [e.strip().lower() for e in (emails or []) if e and "@" in e]
-        self.usernames = [u.strip() for u in (usernames or []) if u]
-        self.domains = [d.strip().lower().lstrip(".") for d in (domains or []) if d]
-
-    def add_email(self, email):
-        email = email.strip().lower()
-        if email and "@" in email and email not in self.emails:
-            self.emails.append(email)
-
-    def all_domains(self):
-        ds = list(self.domains)
-        for e in self.emails:
-            d = e.split("@", 1)[1]
-            if d not in ds:
-                ds.append(d)
-        return ds
-
-
 class APIError(Exception):
     pass
 
