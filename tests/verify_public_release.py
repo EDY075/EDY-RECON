@@ -38,6 +38,8 @@ PUBLIC_FILES = {
     "WORDLISTS_MANIFEST.csv",
     "atualizar_wordlists.py",
     "data/config.example.json",
+    "docs/assets/edy-recon-banner.png",
+    "docs/screenshots/terminal-menu.png",
     "edyrecon.py",
     "instalar_windows.bat",
     "kali_install.sh",
