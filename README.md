@@ -12,6 +12,8 @@ segurança com **autorização formal**. Inclui base de vazamentos de dados
 documentados (2007–hoje), verificação de e-mail/senha em fontes públicas,
 varredura de dark web e brute force (SSH/FTP/HTTP-FORM).
 
+> **O reconhecimento externo, só com autorização formal: OSINT, vazamentos e superfície — não é ferramenta de ataque.**
+
 > **Uso autorizado obrigatório:** execute somente em ativos próprios ou cobertos
 > por autorização formal, com escopo, janela e limites definidos por escrito.
 > Consulte [ACCEPTABLE_USE.md](ACCEPTABLE_USE.md) antes de operar módulos de rede.
@@ -25,6 +27,16 @@ https://github.com/user-attachments/assets/5d967786-ff50-4c72-ac35-591681957867
 ![Menu real do EDY RECON executado sem rede e com dados sintéticos](docs/screenshots/terminal-menu.png)
 
 A captura acima foi produzida pela própria interface em modo ASCII e sem cor. Nenhuma rede, credencial, sessão, relatório privado ou alvo real foi usado.
+
+## EDY security ecosystem — onde este projeto se encaixa
+
+| Projeto | Pergunta que responde | Onde atua | Contínuo ou sob demanda? | Saída principal |
+| --- | --- | --- | --- | --- |
+| **EDY SIEM** | O que exige atenção agora, quem é o dono, qual o próximo passo? | Centro do SOC (servidor local) | Contínuo | Decision Queue, investigação, caso |
+| **EDY Shield** | Algum arquivo crítico mudou? | Endpoint (Windows/Linux/macOS) | Contínuo | Alerta de integridade + evento para o SIEM |
+| **EDY Sentinel** | Como está a postura deste host Windows? | Desktop Windows | Contínuo | Security Score explicável + detecções |
+| **EDY VERDICT** | Este alvo (repo, arquivo, app, URL) é confiável? | Bancada Windows, alvo autorizado | Sob demanda | Veredicto com cobertura e proveniência |
+| **EDY RECON** | O que existe sobre este alvo fora da nossa rede? | Externo (OSINT) | Sob demanda | Relatório de reconhecimento autorizado |
 
 ## Status de validação
 
