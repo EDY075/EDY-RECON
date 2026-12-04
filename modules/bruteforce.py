@@ -8,20 +8,12 @@ from modules import EDY_RECON_VERSION
 
 
 class BruteForce:
-    def __init__(self, cfg, pwman, theme="NEO", log_cb=None):
+    def __init__(self, cfg, pwman, theme="NEO"):
         self.cfg = cfg
         self.pwman = pwman
-        self.theme = theme
-        self.log_cb = log_cb
         self.found = []
         self.attempts = 0
         self._stop = False
-
-    def _log(self, msg, role="secondary"):
-        if self.log_cb:
-            self.log_cb(msg, role)
-        else:
-            print(msg)
 
     def _try_ssh(self, host, port, user, pw, timeout):
         try:

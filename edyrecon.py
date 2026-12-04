@@ -21,7 +21,7 @@ from modules import ui
 from modules.breaches import BreachDB
 from modules.bruteforce import BruteForce
 from modules.darkweb import DarkWebScanner
-from modules.osint import OSINTScanner, UserTarget
+from modules.osint import OSINTScanner
 from modules.passwords import PasswordManager
 from modules.report import generate_html, generate_txt
 from modules.ai import AIClient, AIError, PRESETS
@@ -463,7 +463,6 @@ def cmd_breaches():
             p = DB.export_html()
             ui.p(f"  HTML exportado: {p}", t, "accent")
             if ui.confirm(t, "Abrir no navegador?", default="n"):
-                import webbrowser
                 webbrowser.open("file://" + os.path.abspath(p).replace("\\", "/"))
         elif op == "0" or op is None:
             break
@@ -595,10 +594,6 @@ def cmd_bruteforce(session=None):
 
     if not ui.confirm(t, "Iniciar brute force?", default="s"):
         return
-
-    def log_cb(msg, role="secondary"):
-        ui.clear_line()
-        ui.p(msg, t, role)
 
     try:
         if serv == "ssh":
