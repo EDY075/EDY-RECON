@@ -11,10 +11,6 @@ def _fmt_data(dt):
     return dt.strftime("%d/%m/%Y %H:%M:%S")
 
 
-def _compact(records, limit=8):
-    return records[:limit] if records else []
-
-
 def _escape(value, default="?"):
     if value is None:
         value = default

@@ -16,8 +16,6 @@ erros de IA como não-bloqueantes (a ferramenta segue funcionando sem IA).
 
 import hashlib
 import json
-import time
-import uuid
 
 import requests
 

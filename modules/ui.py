@@ -20,7 +20,6 @@ ASCII_MODE = os.environ.get("EDYRECON_ASCII", "").strip().lower() in ("1", "true
 RESET = "" if NO_COLOR else "\x1b[0m"
 BOLD = "" if NO_COLOR else "\x1b[1m"
 DIM = "" if NO_COLOR else "\x1b[2m"
-REVERSE = "" if NO_COLOR else "\x1b[7m"
 
 _ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
 

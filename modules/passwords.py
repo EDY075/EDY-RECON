@@ -1,6 +1,5 @@
 import hashlib
 import os
-import sys
 
 from modules import EDY_RECON_VERSION
 from modules import config as cfgmod
@@ -18,7 +17,6 @@ class PasswordManager:
             "stream_count": 0,
             "stream_lines": 0,
         }
-        self._builtin_loaded = False
 
     def load(self, extra_lists=None):
         self.in_memory = set()
@@ -26,7 +24,6 @@ class PasswordManager:
         self.meta = {"sources": [], "in_memory_count": 0, "memory_bytes": 0, "stream_count": 0, "stream_lines": 0}
         builtin = os.path.join(cfgmod.DATA_DIR, "passwords_base.lst")
         self._load_file_full(builtin, "base embutida")
-        self._builtin_loaded = True
         for path in (extra_lists or []):
             path = os.path.expanduser(path)
             if not os.path.isfile(path):
