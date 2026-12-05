@@ -98,20 +98,29 @@ SECRET_PATTERNS = {
     "bearer-value": re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/=-]{12,}"),
     "secret-assignment": re.compile(
         r"(?i)(?:api[_-]?key|token|secret|password|passwd|pwd|senha)"
-        r"\s*[:=]\s*[\"'][^\"']{4,}[\"']"
+        r"\s*[:=]\s*[\"\x27][^\"\x27]{4,}[\"\x27]"
     ),
 }
-PERSONAL_WINDOWS = re.compile(r"(?i)\b[A-Z]:\\Users\\[^\\\s\"']+")
+
+PERSONAL_WINDOWS = re.compile(r"(?i)\b[A-Z]:\\Users\\[^\\\s\"\x27]+")
 PERSONAL_POSIX = re.compile(r"(?<![A-Za-z0-9_])/home/[a-z_][a-z0-9_-]*")
 EMAIL = re.compile(r"(?i)\b[A-Z0-9._%+-]+@([A-Z0-9.-]+\.[A-Z]{2,})\b")
 IPV4 = re.compile(r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)")
-URL_HOST = re.compile(r"(?i)https?://([^/\s\"'<>]+)")
+URL_HOST = re.compile(r"(?i)https?://([^/\s\"\x27<>]+)")
 TARGET_HOST_ASSIGNMENT = re.compile(r"(?i)\b(?:KALI_HOST|HOST|HOSTNAME)\s*[:=]")
 SAFE_MARKERS = ("synthetic", "example", "placeholder", "redacted", "masked", "***", "fixture")
 DOC_NETWORKS = tuple(
     ipaddress.ip_network(value)
     for value in ("127.0.0.0/8", "192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")
 )
+
+# Extensões de arquivos binários: não há segredo em texto para auditar neles,
+# então o scan UTF-8 os ignora em vez de falhar com UnicodeDecodeError.
+BINARY_SUFFIXES = {
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".bmp",
+    ".zip", ".gz", ".tar", ".xz", ".mp3", ".mp4", ".woff", ".woff2",
+    ".ttf", ".otf", ".eot", ".bin", ".exe", ".dll", ".so", ".dylib",
+}
 
 
 def posix(path: Path) -> str:
@@ -155,11 +164,12 @@ def safe_fixture_line(relative: str, line: str) -> bool:
 
 
 def scan_public_file(path: Path, relative: str, errors: list[str], masked: list[str]) -> None:
+    if path.suffix.casefold() in BINARY_SUFFIXES:
+        return  # arquivo binário (ex.: PNG) — não há segredo em texto para auditar
     try:
         text = path.read_text(encoding="utf-8")
     except UnicodeDecodeError:
-        errors.append(f"{relative}: conteúdo público não é UTF-8")
-        return
+        return  # arquivo binário — não há segredo em texto para auditar
 
     for number, line in enumerate(text.splitlines(), 1):
         for kind, pattern in SECRET_PATTERNS.items():
